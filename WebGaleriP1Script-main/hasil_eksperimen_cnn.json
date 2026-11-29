@@ -1,0 +1,18 @@
+{
+  "eksperimen_1_frozen": {
+    "val_accuracy": 85.71,
+    "val_macro_f1": 85.32
+  },
+  "eksperimen_2_finetuned": {
+    "val_accuracy": 95.24,
+    "val_macro_f1": 95.21
+  },
+  "model_terpilih": "MobileNetV2 Fine-Tuned",
+  "test_metrics": {
+    "accuracy": 95.83,
+    "macro_f1": 95.82,
+    "precision": 96.3,
+    "recall": 95.83,
+    "inference_ms": 10.44
+  }
+}

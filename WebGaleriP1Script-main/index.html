@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri Publik — Galeri Karya Multimedia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="gallery">
+  <main class="app-container">
+    <header class="navbar-card">
+      <a href="index.html" class="brand-area">
+        <span class="brand-logo">P1</span>
+        <div>
+          <div class="brand-name">Galeri Multimedia</div>
+          <div class="brand-tagline">AI Prakurasi &amp; NFT ERC-721</div>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-item active">Galeri Publik</a>
+        <a href="kurasi.html" class="nav-item">Unggah &amp; Kurasi</a>
+        <a href="verifikasi.html" class="nav-item">Verifikasi Kontrak</a>
+        <a href="profil.html" class="nav-item">Profil Saya</a>
+      </nav>
+
+      <div class="nav-right">
+        <button id="btnConnect" type="button" class="btn-secondary">Hubungkan MetaMask</button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge">ERC-721 + ROLE KURATOR</span>
+            <span class="badge badge-purple">CNN + LLM + PINATA IPFS</span>
+          </div>
+          <h1>Katalog Karya Multimedia Terkurasi</h1>
+          <p class="hero-subtitle">
+            Setiap karya diklasifikasikan otomatis oleh model CNN, dilengkapi draf deskripsi kontekstual,
+            ditinjau kurator berwenang, dan dicatat permanen di blockchain.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="kurasi.html" class="btn-primary">+ Ajukan Karya Baru</a>
+          <a href="verifikasi.html" class="btn-secondary">Audit Token On-Chain</a>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-item">
+          <div class="stat-label">Total Karya Terbit</div>
+          <div id="statTotalWorks" class="stat-num">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Kategori Visual</div>
+          <div class="stat-text">Poster &bull; Ilustrasi &bull; Foto</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Arsitektur AI</div>
+          <div class="stat-text">MobileNetV2 + LLM</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Penyimpanan &amp; Token</div>
+          <div class="stat-text">Pinata IPFS + ERC-721</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar-card">
+      <div id="categoryFilters" class="filter-group">
+        <button type="button" class="filter-pill active" data-cat="Semua">Semua</button>
+        <button type="button" class="filter-pill" data-cat="Poster">Poster</button>
+        <button type="button" class="filter-pill" data-cat="Ilustrasi">Ilustrasi</button>
+        <button type="button" class="filter-pill" data-cat="Foto">Foto</button>
+      </div>
+
+      <div class="search-group">
+        <input id="gallerySearchInput" type="search" placeholder="Cari judul, kreator, ID..." />
+        <button id="btnRefreshGallery" type="button" class="btn-secondary">Muat Ulang</button>
+      </div>
+    </section>
+
+    <section id="publicGallery" class="gallery-grid">
+      <div class="empty-state">Memuat katalog karya dari smart contract...</div>
+    </section>
+  </main>
+
+  <!-- Modal Detail Karya -->
+  <div id="artDetailModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalArtTitle">
+      <button id="btnCloseModal" type="button" class="modal-close" aria-label="Tutup">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-img-wrap">
+          <img id="modalArtImg" class="modal-img" src="" alt="Preview Karya" />
+        </div>
+        <div class="modal-info">
+          <div class="badge-row">
+            <span id="modalArtCat" class="badge">Kategori</span>
+            <span id="modalArtToken" class="badge badge-purple">Token #0</span>
+            <span id="modalArtAi" class="badge badge-purple">AI</span>
+          </div>
+          <h2 id="modalArtTitle" class="modal-title">Judul Karya</h2>
+          <p id="modalArtDesc" class="modal-desc">Deskripsi lengkap karya...</p>
+
+          <div class="modal-meta-box">
+            <div><strong>ID Karya:</strong> <code id="modalArtId">-</code></div>
+            <div><strong>Kreator:</strong> <span id="modalArtCreator">-</span></div>
+            <div><strong>Lisensi / Izin:</strong> <span id="modalArtLicense">-</span></div>
+            <div><strong>Pemilik Saat Ini:</strong> <code id="modalArtOwner">Memuat...</code></div>
+          </div>
+
+          <div class="modal-actions">
+            <a id="modalAuditLink" href="verifikasi.html" class="btn-primary">Audit On-Chain</a>
+            <a id="modalIpfsLink" href="#" target="_blank" rel="noreferrer" class="btn-secondary">Metadata JSON IPFS &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

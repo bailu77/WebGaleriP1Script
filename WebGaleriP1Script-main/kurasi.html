@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unggah &amp; Kurasi — Galeri Karya Multimedia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="curate">
+  <main class="app-container">
+    <header class="navbar-card">
+      <a href="index.html" class="brand-area">
+        <span class="brand-logo">P1</span>
+        <div>
+          <div class="brand-name">Galeri Multimedia</div>
+          <div class="brand-tagline">AI Prakurasi &amp; NFT ERC-721</div>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-item">Galeri Publik</a>
+        <a href="kurasi.html" class="nav-item active">Unggah &amp; Kurasi</a>
+        <a href="verifikasi.html" class="nav-item">Verifikasi Kontrak</a>
+        <a href="profil.html" class="nav-item">Profil Saya</a>
+      </nav>
+
+     <div class="nav-right">
+        <select id="networkModeSelect" class="select-compact" aria-label="Pilih Mode Jaringan">
+          <option value="local">Mode Lokal (Hardhat 31337)</option>
+          <option value="sepolia">Mode Sepolia Testnet</option>
+        </select>
+        <button id="btnConnect" type="button" class="btn-secondary">Hubungkan MetaMask</button>
+      </div>
+    </header>
+
+    <p id="curatorRoleBadge" class="wallet-box">Peran: Belum Cek Wallet</p>
+
+    <section class="grid-layout">
+      <div class="card">
+        <h3 class="card-title">1. Form Pengajuan Karya</h3>
+
+        <div class="field-group">
+          <label for="idKaryaInput">ID Karya (unik) *</label>
+          <input id="idKaryaInput" type="text" />
+        </div>
+
+        <div class="field-group">
+          <label for="creatorNameInput">Nama Pembuat / Kreator *</label>
+          <input id="creatorNameInput" type="text" />
+        </div>
+
+        <div class="field-group">
+          <label for="creatorInput">Alamat Wallet Kreator (opsional, default wallet aktif)</label>
+          <input id="creatorInput" type="text" />
+        </div>
+
+        <div class="field-group">
+          <label for="licenseInput">Rujukan Sumber &amp; Izin Karya *</label>
+          <input id="licenseInput" type="text" />
+        </div>
+
+        <div class="field-group">
+          <label for="titleInput">Judul Karya *</label>
+          <input id="titleInput" type="text" />
+        </div>
+
+        <div class="field-group">
+          <label for="notesInput">Catatan Tambahan untuk Draf LLM (opsional)</label>
+          <input id="notesInput" type="text" />
+        </div>
+
+        <div class="field-group">
+          <label for="fileInput">Pilih Gambar (Poster / Ilustrasi / Foto) *</label>
+          <input id="fileInput" type="file" accept="image/*" />
+          <small id="fileNameDisplay" style="display: block; margin-top: 5px; color: #6b21a8;">Belum ada file dipilih</small>
+        </div>
+
+        <button id="btnAnalyze" type="button">1. Analisis Gambar (CNN + Draf LLM)</button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">2. Tinjauan Kurator &amp; Penerbitan Token</h3>
+
+        <div class="confidence-box">
+          <div><strong>Prediksi CNN:</strong> <span id="predClassDisplay">-</span> (<span id="predConfDisplay">0%</span>)</div>
+          <div style="height: 6px; background: #fbcfe8; border-radius: 99px; overflow: hidden; margin: 7px 0;">
+            <div id="confidenceBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #ec4899, #8b5cf6);"></div>
+          </div>
+          <small id="aiServiceStatus">Menunggu unggahan gambar</small>
+        </div>
+
+        <div class="field-group">
+          <label for="categorySelect">Kategori Final (bisa dikoreksi kurator)</label>
+          <select id="categorySelect">
+            <option value="Poster">Poster</option>
+            <option value="Ilustrasi">Ilustrasi</option>
+            <option value="Foto">Foto</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="descInput">Deskripsi Katalog (bisa dikoreksi kurator)</label>
+          <textarea id="descInput" rows="4" placeholder="Hasil draf deskripsi AI akan muncul di sini..."></textarea>
+        </div>
+
+        <label style="display: flex; gap: 8px; align-items: flex-start; font-size: 0.85rem; margin-bottom: 14px; cursor: pointer; line-height: 1.45;">
+          <input id="curatorApproveCheck" type="checkbox" style="margin-top: 3px;" />
+          <span>Saya sebagai kurator menyetujui keabsahan izin, kategori, dan deskripsi karya ini untuk diterbitkan ke IPFS &amp; ERC-721.</span>
+        </label>
+
+        <button id="btnPublish" type="button" class="btn-mint">2. Cek Kurator, Unggah IPFS &amp; Mint Token</button>
+      </div>
+    </section>
+
+    <section class="output-card">
+      <h3 class="card-title">3. Log Aktivitas &amp; Receipt Transaksi</h3>
+      <div id="systemLogBox" style="font-family: Consolas, monospace; font-size: 0.84rem; line-height: 1.65;">
+        <div>[Sistem] Siap menerima input multimedia...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
