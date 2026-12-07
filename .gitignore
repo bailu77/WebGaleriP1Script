@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿.env
 *.env
 node_modules/
@@ -11,3 +12,18 @@ coverage/
 coverage.json
 raw_dataset/
 dataset/
+=======
+node_modules
+.env
+
+# Hardhat files
+/cache
+/artifacts
+
+# TypeChain files
+/typechain
+/typechain-types
+
+# Hardhat Ignition default folder for deployments against a local node
+ignition/deployments/chain-31337
+>>>>>>> 9b479f4f563012fc635998a0d32ee35896f8312e
