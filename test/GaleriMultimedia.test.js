@@ -146,7 +146,6 @@ describe("GaleriMultimedia Smart Contract", function () {
     await expect(galeri.getKaryaById("ID-TIDAK-ADA")).to.be.revertedWith("Karya belum diterbitkan");
     await expect(galeri.getIdKaryaByToken(999)).to.be.revertedWith("Token tidak ditemukan");
   });
-<<<<<<< HEAD
 
   it("15. Menolak transfer token ke alamat nol (address(0))", async function () {
     await galeri.connect(kurator).mintKarya("KARYA-008", kreator1.address, "ipfs://QmHash008");
@@ -179,6 +178,4 @@ describe("GaleriMultimedia Smart Contract", function () {
     await expect(galeri.getKaryaById("KARYA-GAGAL")).to.be.revertedWith("Karya belum diterbitkan");
     await expect(galeri.getIdKaryaByToken(2)).to.be.revertedWith("Token tidak ditemukan");
   });
-=======
->>>>>>> 9b479f4f563012fc635998a0d32ee35896f8312e
 });

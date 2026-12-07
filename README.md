@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Sistem Galeri Karya Multimedia Terkurasi Berbasis AI, IPFS, dan NFT ERC-721
 
 Sistem aplikasi web terintegrasi untuk prakurasi karya multimedia (Poster, Ilustrasi, Foto) menggunakan **MobileNetV2 (CNN)** dan **Large Language Model (LLM)**, penyimpanan terdesentralisasi **IPFS (Pinata)** melalui *backend proxy* aman, serta pencatatan kepemilikan dan transfer token **ERC-721 (`GaleriMultimedia.sol`)** berbasis hak akses kurator (`AccessControl`).
@@ -37,6 +36,3 @@ Sistem aplikasi web terintegrasi untuk prakurasi karya multimedia (Poster, Ilust
 ├── .env.example                   # Templat variabel lingkungan tanpa kredensial rahasia
 ├── package.json                   # Konfigurasi proyek Node.js & skrip npm test
 └── package-lock.json              # Pengunci versi dependensi Hardhat
-=======
-"# WebGaleriP1Script" 
->>>>>>> 9b479f4f563012fc635998a0d32ee35896f8312e
