@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Saya — Galeri Karya Multimedia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="profile">
+  <main class="app-container">
+    <header class="navbar-card">
+      <a href="index.html" class="brand-area">
+        <span class="brand-logo">P1</span>
+        <div>
+          <div class="brand-name">Galeri Multimedia</div>
+          <div class="brand-tagline">AI Prakurasi &amp; NFT ERC-721</div>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-item">Galeri Publik</a>
+        <a href="kurasi.html" class="nav-item">Unggah &amp; Kurasi</a>
+        <a href="verifikasi.html" class="nav-item">Verifikasi Kontrak</a>
+        <a href="profil.html" class="nav-item active">Profil Saya</a>
+      </nav>
+
+     <div class="nav-right">
+        <select id="networkModeSelect" class="select-compact" aria-label="Pilih Mode Jaringan">
+          <option value="local">Mode Lokal (Hardhat 31337)</option>
+          <option value="sepolia">Mode Sepolia Testnet</option>
+        </select>
+        <button id="btnConnect" type="button" class="btn-secondary">Hubungkan MetaMask</button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <div class="badge-row">
+            <span id="profileRoleBadge" class="badge">Status: Belum Terhubung</span>
+            <span class="badge badge-purple">ERC-721 PORTFOLIO</span>
+          </div>
+          <h1>Profil &amp; Koleksi Karya Saya</h1>
+          <p id="profileWalletText" class="hero-subtitle">
+            Hubungkan wallet MetaMask untuk melihat seluruh karya yang Anda miliki atau terbitkan, serta mengatur visibilitasnya di Galeri Publik.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="kurasi.html" class="btn-primary">+ Unggah Karya Baru</a>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-item">
+          <div class="stat-label">Total Karya Saya</div>
+          <div id="statMyWorks" class="stat-num">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Tampil di Publik</div>
+          <div id="statMyVisible" class="stat-num">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Disembunyikan</div>
+          <div id="statMyHidden" class="stat-num">0</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Jaringan Aktif</div>
+          <div id="statMyNetwork" class="stat-text">Lokal Hardhat</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar-card">
+      <div id="profileFilterGroup" class="filter-group">
+        <button type="button" class="filter-pill active" data-vis="all">Semua Karya Saya</button>
+        <button type="button" class="filter-pill" data-vis="visible">Tampil di Publik</button>
+        <button type="button" class="filter-pill" data-vis="hidden">Disembunyikan</button>
+      </div>
+
+      <div class="search-group">
+        <input id="profileSearchInput" type="search" placeholder="Cari karya di profil..." />
+        <button id="btnRefreshProfile" type="button" class="btn-secondary">Muat Ulang</button>
+      </div>
+    </section>
+
+    <section id="profileGallery" class="gallery-grid">
+      <div class="empty-state">Hubungkan MetaMask di pojok kanan atas untuk memuat profil dan karya Anda.</div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
